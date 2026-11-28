@@ -168,7 +168,7 @@ export function FilePreviewPage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
       <div className="container mx-auto px-4 py-8 space-y-8 lg:flex lg:space-x-8 lg:space-y-0">
         {/* Main Preview Area */}
-        <div className="lg:flex-1 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 space-y-6">
+        <div className="lg:flex-1 panel p-6 space-y-6">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white break-words">
             {fileData.originalName}
           </h1>
@@ -251,7 +251,7 @@ export function FilePreviewPage() {
         </div>
 
         {/* Viewed History Sidebar */}
-        <div className="lg:w-80 lg:flex-shrink-0 bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 space-y-4">
+        <div className="lg:w-80 lg:flex-shrink-0 panel p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Recently Viewed</h2>
             {viewedHistory.length > 0 && (

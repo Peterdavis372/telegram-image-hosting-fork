@@ -13,7 +13,7 @@ interface AdminStatsPanelProps {
 
 export function AdminStatsPanel({ stats, summary, loading, error, onRefresh, onRemove }: AdminStatsPanelProps) {
   return (
-    <section className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 space-y-6">
+    <section className="panel p-6 space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">Usage Overview</h2>
@@ -114,7 +114,7 @@ export function AdminStatsPanel({ stats, summary, loading, error, onRefresh, onR
 
 function StatCard({ title, value }: { title: string; value: number | string }) {
   return (
-    <div className="border border-gray-100 dark:border-gray-700 rounded-xl p-4 bg-gray-50 dark:bg-gray-700/50">
+    <div className="border border-gray-100 dark:border-gray-700 rounded-md p-4 bg-gray-50 dark:bg-gray-700/50">
       <p className="text-sm text-gray-500 dark:text-gray-400">{title}</p>
       <p className="text-2xl font-semibold text-gray-900 dark:text-white mt-1">{value}</p>
     </div>

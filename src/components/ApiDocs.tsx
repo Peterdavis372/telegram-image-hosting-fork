@@ -41,14 +41,14 @@ export function ApiDocs() {
     </div>
   );
 
-  const curlExample = `curl -X POST https://your-domain.com/api/upload \\
+  const curlExample = `curl -X POST ${window.location.origin}/api/upload \\
   -H "X-API-Key: your-api-key-here" \\
   -F "file=@/path/to/your/image.jpg"`;
 
   const jsExample = `const formData = new FormData();
 formData.append('file', fileInput.files[0]);
 
-const response = await fetch('https://your-domain.com/api/upload', {
+const response = await fetch('${window.location.origin}/api/upload', {
   method: 'POST',
   headers: {
     'X-API-Key': 'your-api-key-here'
@@ -61,7 +61,7 @@ console.log(result.url); // Your hosted image URL`;
 
   const pythonExample = `import requests
 
-url = "https://your-domain.com/api/upload"
+url = "${window.location.origin}/api/upload"
 headers = {"X-API-Key": "your-api-key-here"}
 
 with open("image.jpg", "rb") as file:
@@ -73,7 +73,7 @@ print(result["url"])  # Your hosted image URL`;
 
   const responseExample = `{
   "success": true,
-  "url": "https://your-domain.com/file/abc123def456.jpg",
+  "url": "${window.location.origin}/file/abc123def456.jpg",
   "filename": "abc123def456.jpg",
   "originalName": "my-image.jpg",
   "size": 1024000,
@@ -84,22 +84,15 @@ print(result["url"])  # Your hosted image URL`;
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
       <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Code className="w-10 h-10 text-white" />
-          </div>
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            API Documentation
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Integrate Telegram Image Hosting into your applications with our simple REST API.
-          </p>
-        </div>
+        <header className="max-w-4xl mx-auto mb-8 space-y-3">
+          <p className="kicker">API</p>
+          <h1 className="text-4xl font-bold tracking-tight">Upload from your own code</h1>
+          <p className="text-gray-600 dark:text-gray-300">One endpoint. Send a file, get back its link.</p>
+        </header>
 
         <div className="max-w-4xl mx-auto space-y-8">
           {/* Authentication */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 transition-colors duration-200">
+          <div className="panel p-5 sm:p-8">
             <div className="flex items-center space-x-3 mb-6">
               <Key className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Authentication</h2>
@@ -109,13 +102,13 @@ print(result["url"])  # Your hosted image URL`;
               <div className="flex items-center space-x-2">
                 <Info className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
                 <p className="text-yellow-800 dark:text-yellow-200">
-                  <strong>API Key Required:</strong> Contact the administrator to get your API key.
+                  <strong>API key is optional.</strong> It raises the hourly upload limit.
                 </p>
               </div>
             </div>
 
             <p className="text-gray-600 dark:text-gray-300 mb-4">
-              All API requests require authentication using an API key. Include your API key in the request headers:
+              To use a key, include it in the request headers:
             </p>
             
             <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-4 font-mono text-sm text-gray-900 dark:text-gray-200">
@@ -124,7 +117,7 @@ print(result["url"])  # Your hosted image URL`;
           </div>
 
           {/* Upload Endpoint */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 transition-colors duration-200">
+          <div className="panel p-5 sm:p-8">
             <div className="flex items-center space-x-3 mb-6">
               <Upload className="w-6 h-6 text-green-600 dark:text-green-400" />
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Upload File</h2>
@@ -193,9 +186,9 @@ print(result["url"])  # Your hosted image URL`;
           </div>
 
           {/* Code Examples */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 transition-colors duration-200">
+          <div className="panel p-5 sm:p-8">
             <div className="flex items-center space-x-3 mb-6">
-              <FileText className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+              <FileText className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Code Examples</h2>
             </div>
 
@@ -218,7 +211,7 @@ print(result["url"])  # Your hosted image URL`;
           </div>
 
           {/* Error Codes */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 transition-colors duration-200">
+          <div className="panel p-5 sm:p-8">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Error Codes</h2>
             
             <div className="overflow-x-auto">
@@ -237,11 +230,6 @@ print(result["url"])  # Your hosted image URL`;
                     <td className="border border-gray-300 dark:border-gray-600 px-4 py-3 text-sm text-gray-900 dark:text-white">No file uploaded or invalid file type</td>
                   </tr>
                   <tr className="hover:bg-gray-50 dark:hover:bg-gray-700">
-                    <td className="border border-gray-300 dark:border-gray-600 px-4 py-3 font-mono text-sm text-gray-900 dark:text-white">401</td>
-                    <td className="border border-gray-300 dark:border-gray-600 px-4 py-3 text-sm text-gray-900 dark:text-white">Unauthorized</td>
-                    <td className="border border-gray-300 dark:border-gray-600 px-4 py-3 text-sm text-gray-900 dark:text-white">Invalid or missing API key</td>
-                  </tr>
-                  <tr className="hover:bg-gray-50 dark:hover:bg-gray-700">
                     <td className="border border-gray-300 dark:border-gray-600 px-4 py-3 font-mono text-sm text-gray-900 dark:text-white">413</td>
                     <td className="border border-gray-300 dark:border-gray-600 px-4 py-3 text-sm text-gray-900 dark:text-white">Payload Too Large</td>
                     <td className="border border-gray-300 dark:border-gray-600 px-4 py-3 text-sm text-gray-900 dark:text-white">File size exceeds 5MB limit</td>
@@ -257,7 +245,7 @@ print(result["url"])  # Your hosted image URL`;
           </div>
 
           {/* Rate Limits */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 transition-colors duration-200">
+          <div className="panel p-5 sm:p-8">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Rate Limits & Guidelines</h2>
             
             <div className="grid md:grid-cols-2 gap-6">

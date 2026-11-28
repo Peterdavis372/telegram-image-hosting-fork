@@ -6,7 +6,6 @@ import { LoginForm } from "./components/LoginForm";
 import { Dashboard } from "./components/Dashboard";
 import { ApiDocs } from "./components/ApiDocs";
 import { About } from "./components/About";
-import { Footer } from "./components/Footer";
 import { FilePreviewPage } from "./pages/FilePreviewPage";
 import { useAuth } from "./hooks/useAuth";
 
@@ -23,9 +22,9 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col transition-colors duration-200">
+    <div className="min-h-screen md:pl-56 pb-20 md:pb-0">
       <Navigation user={user} onLogout={logout} />
-      <main className="flex-1 transition-colors duration-200">
+      <main>
         <Routes>
           <Route path="/" element={<PublicUpload />} />
           <Route path="/admin" element={user ? <Dashboard user={user} onLogout={logout} /> : <LoginForm onLogin={login} />} />
@@ -34,7 +33,6 @@ function App() {
           <Route path="/file/:encodedId" element={<FilePreviewPage key={location.pathname} />} />
         </Routes>
       </main>
-      <Footer />
     </div>
   );
 }

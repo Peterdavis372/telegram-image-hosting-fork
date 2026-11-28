@@ -40,7 +40,7 @@ export function ApiKeysPanel({ keys, loading, onCreate, onDelete }: ApiKeysPanel
   };
 
   return (
-    <section className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 space-y-6">
+    <section className="panel p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">API Keys</h2>
@@ -71,7 +71,7 @@ export function ApiKeysPanel({ keys, loading, onCreate, onDelete }: ApiKeysPanel
         )}
 
         {keys.map((key) => (
-          <article key={key.key} className="border border-gray-100 dark:border-gray-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <article key={key.key} className="border border-gray-100 dark:border-gray-700 rounded-md p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <KeyRound className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <div>

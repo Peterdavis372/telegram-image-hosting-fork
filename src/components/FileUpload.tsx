@@ -100,7 +100,7 @@ export function FileUpload({ onUpload, loading = false }: FileUploadProps) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6">
+    <div className="bg-white rounded-md shadow-lg p-6">
       <h2 className="text-xl font-semibold text-gray-900 mb-4">Upload Files</h2>
 
       <div

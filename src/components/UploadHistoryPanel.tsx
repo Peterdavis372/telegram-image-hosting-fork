@@ -66,7 +66,7 @@ export function UploadHistoryPanel({
   };
 
   return (
-    <section className="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+    <section className="panel p-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">{title}</h2>
@@ -147,13 +147,13 @@ export function UploadHistoryPanel({
       </div>
 
       {emptyState ? (
-        <div className="rounded-xl border border-dashed border-gray-300 dark:border-gray-600 p-12 text-center text-gray-500 dark:text-gray-400">
+        <div className="rounded-md border border-dashed border-gray-300 dark:border-gray-600 p-12 text-center text-gray-500 dark:text-gray-400">
           No uploads yet. Upload something to start your personal history.
         </div>
       ) : viewMode === "grid" ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {entries.map((entry) => (
-            <article key={entry.id} className="border dark:border-gray-700 rounded-xl overflow-hidden shadow-sm">
+            <article key={entry.id} className="border dark:border-gray-700 rounded-md overflow-hidden shadow-sm">
               <div className="relative bg-gray-50 dark:bg-gray-700">
                 {entry.fileType.startsWith("video/") ? (
                   <video src={entry.url} className="w-full h-48 object-cover" controls preload="metadata" />

@@ -23,14 +23,14 @@ export function LoginForm({ onLogin, loading }: LoginFormProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 w-full max-w-md">
+    <div className="min-h-[80vh] flex items-center justify-center p-4">
+      <div className="panel p-8 w-full max-w-md">
         <div className="text-center mb-8">
           <div className="bg-indigo-100 dark:bg-indigo-900/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
             <LogIn className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
           </div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Admin Login</h1>
-          <p className="text-gray-600 dark:text-gray-300 mt-2">Access your image hosting dashboard</p>
+          <p className="text-gray-600 dark:text-gray-300 mt-2">Sign in to manage uploads and keys</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -89,7 +89,7 @@ export function LoginForm({ onLogin, loading }: LoginFormProps) {
         </form>
 
         <div className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
-          <p>Secure admin access to Telegram Image Hosting</p>
+          <p>For the site owner only</p>
         </div>
       </div>
     </div>

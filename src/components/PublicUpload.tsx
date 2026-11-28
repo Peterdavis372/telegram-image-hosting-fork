@@ -123,24 +123,23 @@ export function PublicUpload() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <div className="container mx-auto px-4 py-8 space-y-12">
-        <header className="text-center space-y-6">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto">
-            <Upload className="w-10 h-10 text-white" />
-          </div>
-          <div className="space-y-2">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Telegram Image Hosting</h1>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Upload and share images or videos instantly. History lives in your browser, so you stay in control.
-            </p>
-          </div>
-        </header>
-
-        <section className="max-w-4xl mx-auto space-y-6">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
+    <div className="page">
+        <section className="grid gap-8 lg:grid-cols-5 items-start">
+          <header className="lg:col-span-2 space-y-4 lg:pt-6">
+            <p className="kicker">Drop. Send. Share.</p>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">One file in, one link out.</h1>
+            <p className="text-gray-600 dark:text-gray-300">Upload an image or short clip and copy its link. Your upload history stays in this browser.</p>
+            <dl className="font-mono text-xs border-t border-gray-200 dark:border-gray-700 pt-4 space-y-1 text-gray-500 dark:text-gray-400">
+              <div>max size: 5 MB per file</div>
+              <div>images: JPEG, PNG, GIF, WebP</div>
+              <div>video: MP4, WebM, MOV</div>
+              <div>visibility: anyone with the link</div>
+            </dl>
+          </header>
+          <div className="lg:col-span-3 space-y-6">
+          <div className="panel p-8">
             <div
-              className={`border-2 border-dashed rounded-xl p-12 text-center transition-all duration-300 ${
+              className={`border-2 border-dashed rounded-md p-12 text-center transition-all duration-300 ${
                 dragActive ? "border-blue-500 bg-blue-50 dark:border-blue-400 dark:bg-blue-900/20" : "border-gray-300 hover:border-gray-400 dark:border-gray-600 dark:hover:border-gray-500"
               }`}
               onDragEnter={handleDrag}
@@ -179,7 +178,7 @@ export function PublicUpload() {
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Ready to upload</h3>
                 <div className="space-y-3">
                   {selectedFiles.map((file, index) => (
-                    <div key={`${file.name}-${index}`} className="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl flex items-center justify-between">
+                    <div key={`${file.name}-${index}`} className="p-4 bg-gray-50 dark:bg-gray-700 rounded-md flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span className="text-indigo-600 dark:text-indigo-400">{getFileIcon(file)}</span>
                         <div>
@@ -217,7 +216,7 @@ export function PublicUpload() {
           </div>
 
           {responses.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
+            <div className="panel p-8">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Recent upload</h3>
                 <button onClick={clearResponses} className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
@@ -229,7 +228,7 @@ export function PublicUpload() {
                 {responses.map((result, index) => (
                   <div
                     key={`${result.originalName}-${index}`}
-                    className={`border rounded-xl p-4 ${
+                    className={`border rounded-md p-4 ${
                       result.success ? "border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20" : "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20"
                     }`}
                   >
@@ -285,6 +284,7 @@ export function PublicUpload() {
               </div>
             </div>
           )}
+          </div>
         </section>
 
         <UploadHistoryPanel
@@ -298,7 +298,6 @@ export function PublicUpload() {
           onDownload={history.downloadHistory}
           showWarning
         />
-      </div>
     </div>
   );
 }
