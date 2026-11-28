@@ -102,7 +102,7 @@ print(result["url"])  # Your hosted image URL`;
               <div className="flex items-center space-x-2">
                 <Info className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
                 <p className="text-yellow-800 dark:text-yellow-200">
-                  <strong>API key is optional.</strong> It raises the hourly upload limit.
+                  The site owner may require an API key for uploads. When it is not required, a key raises the hourly upload limit.
                 </p>
               </div>
             </div>

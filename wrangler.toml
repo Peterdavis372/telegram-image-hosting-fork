@@ -2,20 +2,25 @@ name = "tanjironouta"
 compatibility_date = "2024-01-01"
 pages_build_output_dir = "dist"
 
+# Local development setting
+[vars]
+REQUIRE_API_KEY = "false"
+
 [[kv_namespaces]]
 binding = "app_data"
 id = "d46187669262492387bbcc7bc04ef9ac"
 preview_id = "d46187669262492387bbcc7bc04ef9ac"
 
 [env.production]
-
+# LIVE SITE SWITCH: "true" = uploads need an API key, "false" = open uploads
+vars = { REQUIRE_API_KEY = "false" }
 
 [[env.production.kv_namespaces]]
 binding = "app_data"
 id = "d46187669262492387bbcc7bc04ef9ac"
 
 [env.preview]
-vars = { NODE_ENV = "development" }
+vars = { NODE_ENV = "development", REQUIRE_API_KEY = "false" }
 
 [[env.preview.kv_namespaces]]
 binding = "app_data"

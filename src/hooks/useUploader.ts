@@ -5,7 +5,7 @@ export function useUploader() {
   const [uploading, setUploading] = useState(false);
   const [responses, setResponses] = useState<UploadResponse[]>([]);
 
-  const uploadFiles = async (files: File[]): Promise<UploadResponse[]> => {
+  const uploadFiles = async (files: File[], apiKey?: string): Promise<UploadResponse[]> => {
     if (!files.length) return [];
 
     setUploading(true);
@@ -19,6 +19,7 @@ export function useUploader() {
         try {
           const response = await fetch("/api/upload", {
             method: "POST",
+            headers: apiKey ? { "X-API-Key": apiKey } : undefined,
             body: formData,
           });
           const payload = (await response.json()) as UploadResponse;

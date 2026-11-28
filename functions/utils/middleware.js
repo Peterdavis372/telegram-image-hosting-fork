@@ -23,10 +23,14 @@ export function telemetryData(context) {
   return context.next();
 }
 
+export function isApiKeyRequired(env) {
+  return String(env.REQUIRE_API_KEY ?? '').trim().toLowerCase() === 'true';
+}
+
 export function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-API-Key',
   };
 }

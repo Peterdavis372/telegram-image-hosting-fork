@@ -1,4 +1,4 @@
-import { corsHeaders } from "../utils/middleware.js";
+import { corsHeaders, isApiKeyRequired } from "../utils/middleware.js";
 import {
   fingerprintRequest,
   enforceRateLimit,
@@ -34,6 +34,14 @@ export async function onRequestPost(context) {
   }
 
   try {
+    const apiKeyHeader = request.headers.get("X-API-Key");
+    const apiKeyRecord = await verifyApiKey(env, apiKeyHeader);
+
+    // Checked before the file is read. Rejects everything if KV is unavailable.
+    if (isApiKeyRequired(env) && !apiKeyRecord) {
+      return jsonError(apiKeyHeader ? "Invalid API key" : "API key required", 401);
+    }
+
     const formData = await request.clone().formData();
     const uploadFile = formData.get("file");
 
@@ -49,8 +57,6 @@ export async function onRequestPost(context) {
       return jsonError("File type not supported", 400);
     }
 
-    const apiKeyHeader = request.headers.get("X-API-Key");
-    const apiKeyRecord = await verifyApiKey(env, apiKeyHeader);
     const fingerprint = await fingerprintRequest(request);
 
     const rateResult = await enforceRateLimit(env, fingerprint, {

@@ -31,6 +31,16 @@ export function PublicUpload() {
 
   const { uploading, responses, uploadFiles, clearResponses } = useUploader();
   const history = useUploadHistory();
+  const [requireApiKey, setRequireApiKey] = useState(false);
+  const [apiKey, setApiKey] = useState("");
+
+  useEffect(() => {
+    // If this check fails, the server still enforces the setting
+    fetch("/api/config")
+      .then((response) => response.json())
+      .then((config) => setRequireApiKey(config.requireApiKey === true))
+      .catch(() => {});
+  }, []);
 
   const handleDrag = useCallback((event: React.DragEvent) => {
     event.preventDefault();
@@ -97,9 +107,10 @@ export function PublicUpload() {
 
   const handleUpload = async () => {
     if (!selectedFiles.length) return;
-    const results = await uploadFiles(selectedFiles);
+    const results = await uploadFiles(selectedFiles, requireApiKey ? apiKey.trim() : undefined);
     history.addFromResponses(results);
-    setSelectedFiles([]);
+    // Keep the selection if nothing uploaded, so a wrong key can be corrected
+    if (results.some((result) => result.success)) setSelectedFiles([]);
   };
 
   const removeFile = (index: number) => {
@@ -196,10 +207,24 @@ export function PublicUpload() {
                   ))}
                 </div>
 
+                {requireApiKey && (
+                  <label className="block space-y-1">
+                    <span className="text-sm font-medium">API key</span>
+                    <input
+                      type="password"
+                      value={apiKey}
+                      onChange={(event) => setApiKey(event.target.value)}
+                      placeholder="Enter your API key to upload"
+                      autoComplete="off"
+                      className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm"
+                    />
+                  </label>
+                )}
+
                 <div className="flex gap-3">
                   <button
                     onClick={handleUpload}
-                    disabled={uploading}
+                    disabled={uploading || (requireApiKey && !apiKey.trim())}
                     className="flex-1 bg-indigo-600 dark:bg-indigo-500 text-white py-2.5 rounded-lg hover:bg-indigo-700 dark:hover:bg-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {uploading ? "Uploading..." : `Upload ${selectedFiles.length} file${selectedFiles.length === 1 ? "" : "s"}`}
