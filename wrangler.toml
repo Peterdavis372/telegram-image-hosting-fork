@@ -8,7 +8,7 @@ id = "d46187669262492387bbcc7bc04ef9ac"
 preview_id = "d46187669262492387bbcc7bc04ef9ac"
 
 [env.production]
-vars = { NODE_ENV = "production" }
+
 
 [[env.production.kv_namespaces]]
 binding = "app_data"
