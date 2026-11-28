@@ -54,7 +54,7 @@ export function Navigation({ user, onLogout }: NavigationProps) {
   );
   const brand = (
     <Link to="/" className="font-bold text-lg tracking-tight">
-      tanjironouta<span className="text-indigo-500">_</span>
+      nezuk0chan<span className="text-indigo-500">_</span>
     </Link>
   );
 
