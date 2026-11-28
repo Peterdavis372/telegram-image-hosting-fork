@@ -1,14 +1,14 @@
 import { corsHeaders } from "../utils/middleware.js";
-import { decodeFileId } from "../utils/telegram.js";
+import { resolveFileId } from "../utils/short-links.js";
 
 export async function onRequestGet(context) {
   const { params, env, request } = context;
   const encodedId = params.id;
-  const fileId = decodeFileId(encodedId);
+  const fileId = await resolveFileId(env, encodedId);
 
   if (!fileId) {
-    return new Response("Invalid file reference", {
-      status: 400,
+    return new Response("File not found", {
+      status: 404,
       headers: corsHeaders(),
     });
   }

@@ -11,6 +11,7 @@ import {
   extractFileId,
   sendToTelegram,
 } from "../utils/telegram.js";
+import { createShortCode } from "../utils/short-links.js";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = [
@@ -100,7 +101,7 @@ export async function onRequestPost(context) {
       return jsonError("Failed to resolve Telegram file id", 500);
     }
 
-    const encodedId = encodeFileId(fileId);
+    const encodedId = (await createShortCode(env, fileId)) || encodeFileId(fileId);
     const origin = new URL(request.url).origin;
     const fileUrl = `${origin}/file/${encodedId}`;
 
