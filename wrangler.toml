@@ -4,19 +4,19 @@ pages_build_output_dir = "dist"
 
 [[kv_namespaces]]
 binding = "app_data"
-id = "68461268f9c74d2a9e00f692076d6c84"
-preview_id = "69088be9ba19400983d1b14e3e74ecf5"
+id = "d46187669262492387bbcc7bc04ef9ac"
+preview_id = "d46187669262492387bbcc7bc04ef9ac"
 
 [env.production]
 vars = { NODE_ENV = "production" }
 
 [[env.production.kv_namespaces]]
 binding = "app_data"
-id = "68461268f9c74d2a9e00f692076d6c84"
+id = "d46187669262492387bbcc7bc04ef9ac"
 
 [env.preview]
 vars = { NODE_ENV = "development" }
 
 [[env.preview.kv_namespaces]]
 binding = "app_data"
-id = "68461268f9c74d2a9e00f692076d6c84"
+id = "d46187669262492387bbcc7bc04ef9ac"
