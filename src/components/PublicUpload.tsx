@@ -12,6 +12,9 @@ import {
   Eye,
 } from "lucide-react";
 import { useUploader } from "../hooks/useUploader";
+import { useLinkFormat } from "../hooks/useLinkFormat";
+import { LinkFormatToggle } from "./LinkFormatToggle";
+import { formatLink } from "../utils/linkFormat";
 import { useUploadHistory } from "../hooks/useUploadHistory";
 import { UploadHistoryPanel } from "./UploadHistoryPanel";
 import { Link as RouterLink } from "react-router-dom"; 
@@ -31,6 +34,7 @@ export function PublicUpload() {
 
   const { uploading, responses, uploadFiles, clearResponses } = useUploader();
   const history = useUploadHistory();
+  const [linkFormat, setLinkFormat] = useLinkFormat();
   const [requireApiKey, setRequireApiKey] = useState(false);
   const [apiKey, setApiKey] = useState("");
 
@@ -249,6 +253,25 @@ export function PublicUpload() {
                 </button>
               </div>
 
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <LinkFormatToggle value={linkFormat} onChange={setLinkFormat} />
+                {responses.filter((item) => item.success && item.url).length > 1 && (
+                  <button
+                    onClick={() =>
+                      copyToClipboard(
+                        responses
+                          .filter((item) => item.success && item.url)
+                          .map((item) => formatLink(linkFormat, item.url!, item.fileType, item.originalName))
+                          .join("\n"),
+                      )
+                    }
+                    className="text-sm font-medium text-indigo-600 dark:text-indigo-400"
+                  >
+                    {copiedUrl?.includes("\n") ? "Copied all" : "Copy all"}
+                  </button>
+                )}
+              </div>
+
               <div className="space-y-3">
                 {responses.map((result, index) => (
                   <div
@@ -272,15 +295,15 @@ export function PublicUpload() {
                           <Link className="w-4 h-4 text-gray-400 dark:text-gray-500 flex-shrink-0" />
                           <input
                             readOnly
-                            value={result.url}
+                            value={formatLink(linkFormat, result.url, result.fileType, result.originalName)}
                             className="flex-1 text-sm text-gray-700 dark:text-white bg-transparent focus:outline-none min-w-0"
                           />
                           <div className="flex gap-2 mt-2 sm:mt-0">
                             <button
-                              onClick={() => copyToClipboard(result.url!)}
+                              onClick={() => copyToClipboard(formatLink(linkFormat, result.url!, result.fileType, result.originalName))}
                               className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 rounded text-sm"
                             >
-                              {copiedUrl === result.url ? (
+                              {copiedUrl === formatLink(linkFormat, result.url, result.fileType, result.originalName) ? (
                                 <>
                                   <Check className="w-4 h-4" /> Copied
                                 </>
@@ -321,6 +344,8 @@ export function PublicUpload() {
           onRemove={history.removeEntry}
           onClear={history.clearHistory}
           onDownload={history.downloadHistory}
+          linkFormat={linkFormat}
+          onLinkFormatChange={setLinkFormat}
           showWarning
         />
     </div>

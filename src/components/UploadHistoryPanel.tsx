@@ -17,6 +17,8 @@ import type {
   HistoryViewMode,
 } from "../types";
 import { Link as RouterLink } from "react-router-dom"; 
+import { LinkFormatToggle } from "./LinkFormatToggle";
+import { formatLink, type LinkFormat } from "../utils/linkFormat";
 
 interface UploadHistoryPanelProps {
   entries: StoredUpload[];
@@ -27,6 +29,8 @@ interface UploadHistoryPanelProps {
   onRemove: (id: string) => void;
   onClear: () => void;
   onDownload: () => void;
+  linkFormat: LinkFormat;
+  onLinkFormatChange: (format: LinkFormat) => void;
   title?: string;
   showWarning?: boolean;
 }
@@ -40,6 +44,8 @@ export function UploadHistoryPanel({
   onRemove,
   onClear,
   onDownload,
+  linkFormat,
+  onLinkFormatChange,
   title = "Upload History",
   showWarning,
 }: UploadHistoryPanelProps) {
@@ -99,6 +105,7 @@ export function UploadHistoryPanel({
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-6">
+        <LinkFormatToggle value={linkFormat} onChange={onLinkFormatChange} />
         <div className="flex rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
           <button
             onClick={() => onViewModeChange("grid")}
@@ -179,7 +186,7 @@ export function UploadHistoryPanel({
                 <div className="flex items-center justify-between">
                   <div className="flex gap-2">
                     <button
-                      onClick={() => handleCopy(entry.id, entry.url)}
+                      onClick={() => handleCopy(entry.id, formatLink(linkFormat, entry.url, entry.fileType, entry.originalName))}
                       className="inline-flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
                     >
                       {copiedId === entry.id ? (
@@ -188,7 +195,7 @@ export function UploadHistoryPanel({
                         </>
                       ) : (
                         <>
-                          <Copy className="w-4 h-4" /> Copy URL
+                          <Copy className="w-4 h-4" /> {linkFormat === "bbcode" ? "Copy BBCode" : "Copy link"}
                         </>
                       )}
                     </button>
@@ -254,7 +261,7 @@ export function UploadHistoryPanel({
                     <td className="px-4 py-3">{formatDate(entry.uploadedAt)}</td>
                     <td className="px-4 py-3 space-x-2">
                       <button
-                        onClick={() => handleCopy(entry.id, entry.url)}
+                        onClick={() => handleCopy(entry.id, formatLink(linkFormat, entry.url, entry.fileType, entry.originalName))}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                       >
                         {copiedId === entry.id ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
